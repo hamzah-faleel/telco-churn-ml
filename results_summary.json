@@ -1,0 +1,235 @@
+{
+ "results": [
+  {
+   "setting": "A: default",
+   "model": "KNN",
+   "accuracy": 0.7622,
+   "precision": 0.5531,
+   "recall": 0.5428,
+   "f1": 0.5479,
+   "roc_auc": 0.7829,
+   "pr_auc": 0.523
+  },
+  {
+   "setting": "A: default",
+   "model": "LR",
+   "accuracy": 0.8041,
+   "precision": 0.6633,
+   "recall": 0.5321,
+   "f1": 0.5905,
+   "roc_auc": 0.8416,
+   "pr_auc": 0.6297
+  },
+  {
+   "setting": "A: default",
+   "model": "RF",
+   "accuracy": 0.7793,
+   "precision": 0.609,
+   "recall": 0.4706,
+   "f1": 0.5309,
+   "roc_auc": 0.8209,
+   "pr_auc": 0.6157
+  },
+  {
+   "setting": "B: tuned",
+   "model": "KNN",
+   "accuracy": 0.7864,
+   "precision": 0.6077,
+   "recall": 0.5508,
+   "f1": 0.5778,
+   "roc_auc": 0.8304,
+   "pr_auc": 0.6105
+  },
+  {
+   "setting": "B: tuned",
+   "model": "LR",
+   "accuracy": 0.7452,
+   "precision": 0.5131,
+   "recall": 0.7861,
+   "f1": 0.6209,
+   "roc_auc": 0.8404,
+   "pr_auc": 0.6308
+  },
+  {
+   "setting": "B: tuned",
+   "model": "RF",
+   "accuracy": 0.7665,
+   "precision": 0.5421,
+   "recall": 0.7754,
+   "f1": 0.6381,
+   "roc_auc": 0.8403,
+   "pr_auc": 0.646
+  }
+ ],
+ "best_params": {
+  "KNN": {
+   "n_neighbors": "25",
+   "p": "1",
+   "weights": "uniform"
+  },
+  "LR": {
+   "C": "0.01",
+   "class_weight": "balanced"
+  },
+  "RF": {
+   "class_weight": "balanced",
+   "max_depth": "None",
+   "max_features": "sqrt",
+   "min_samples_leaf": "5",
+   "n_estimators": "300"
+  }
+ },
+ "cv_best_f1": {
+  "KNN": 0.603605970130148,
+  "LR": 0.630669499150843,
+  "RF": 0.634368826105706
+ },
+ "threshold": 0.5,
+ "best_model": "RF",
+ "feature_eng": [
+  {
+   "model": "KNN",
+   "features": "original 19",
+   "CV F1": 0.5469,
+   "CV ROC-AUC": 0.7822
+  },
+  {
+   "model": "KNN",
+   "features": "+ engineered",
+   "CV F1": 0.5553,
+   "CV ROC-AUC": 0.7863
+  },
+  {
+   "model": "LR",
+   "features": "original 19",
+   "CV F1": 0.5924,
+   "CV ROC-AUC": 0.8461
+  },
+  {
+   "model": "LR",
+   "features": "+ engineered",
+   "CV F1": 0.5878,
+   "CV ROC-AUC": 0.846
+  },
+  {
+   "model": "RF",
+   "features": "original 19",
+   "CV F1": 0.5403,
+   "CV ROC-AUC": 0.818
+  },
+  {
+   "model": "RF",
+   "features": "+ engineered",
+   "CV F1": 0.5454,
+   "CV ROC-AUC": 0.8234
+  }
+ ],
+ "cvA": [
+  {
+   "model": "KNN",
+   "train F1": 0.6869,
+   "CV F1": 0.5553,
+   "CV F1 std": 0.0129,
+   "CV recall": 0.5351,
+   "CV ROC-AUC": 0.7863
+  },
+  {
+   "model": "LR",
+   "train F1": 0.5979,
+   "CV F1": 0.5878,
+   "CV F1 std": 0.0266,
+   "CV recall": 0.5291,
+   "CV ROC-AUC": 0.846
+  },
+  {
+   "model": "RF",
+   "train F1": 0.9967,
+   "CV F1": 0.5454,
+   "CV F1 std": 0.0228,
+   "CV recall": 0.4763,
+   "CV ROC-AUC": 0.8234
+  }
+ ],
+ "fairness": [
+  {
+   "attribute": "gender",
+   "group": "Female",
+   "n": 687,
+   "actual churn rate": 0.281,
+   "flag rate": 0.378,
+   "recall": 0.756,
+   "FPR": 0.231,
+   "precision": 0.562
+  },
+  {
+   "attribute": "gender",
+   "group": "Male",
+   "n": 722,
+   "actual churn rate": 0.251,
+   "flag rate": 0.381,
+   "recall": 0.796,
+   "FPR": 0.242,
+   "precision": 0.524
+  },
+  {
+   "attribute": "SeniorCitizen",
+   "group": "No",
+   "n": 1187,
+   "actual churn rate": 0.233,
+   "flag rate": 0.333,
+   "recall": 0.739,
+   "FPR": 0.21,
+   "precision": 0.516
+  },
+  {
+   "attribute": "SeniorCitizen",
+   "group": "Yes",
+   "n": 222,
+   "actual churn rate": 0.441,
+   "flag rate": 0.631,
+   "recall": 0.878,
+   "FPR": 0.435,
+   "precision": 0.614
+  },
+  {
+   "attribute": "Partner",
+   "group": "No",
+   "n": 736,
+   "actual churn rate": 0.337,
+   "flag rate": 0.504,
+   "recall": 0.839,
+   "FPR": 0.334,
+   "precision": 0.561
+  },
+  {
+   "attribute": "Partner",
+   "group": "Yes",
+   "n": 673,
+   "actual churn rate": 0.187,
+   "flag rate": 0.244,
+   "recall": 0.651,
+   "FPR": 0.15,
+   "precision": 0.5
+  },
+  {
+   "attribute": "Dependents",
+   "group": "No",
+   "n": 978,
+   "actual churn rate": 0.31,
+   "flag rate": 0.463,
+   "recall": 0.818,
+   "FPR": 0.304,
+   "precision": 0.547
+  },
+  {
+   "attribute": "Dependents",
+   "group": "Yes",
+   "n": 431,
+   "actual churn rate": 0.165,
+   "flag rate": 0.19,
+   "recall": 0.592,
+   "FPR": 0.111,
+   "precision": 0.512
+  }
+ ]
+}
